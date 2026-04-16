@@ -12,3 +12,19 @@ public class HomeController {
         return "index";
     }
 }
+
+// p1: sơ đồ luồng
+// User click ?lang=ja
+//         ↓
+// LocaleChangeInterceptor 
+//         ↓
+// LocaleResolver
+//         ↓
+// Spring đọc messages_ja.properties
+//         ↓
+// Thymeleaf render
+//         ↓
+// UI hiển thị tiếng Nhật
+
+// Chọn: CookieLocaleResolver 
+// Vì: Giữ được sau khi tắt trình duyệt, Đúng yêu cầu
